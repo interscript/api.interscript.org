@@ -6,6 +6,12 @@
   // The engine's node loaders are lazily imported; nodejs_compat makes
   // those lazy imports tolerable in the Workers runtime.
   "compatibility_flags": ["nodejs_compat"],
+  // The wasm engine's binary must reach the runtime pre-compiled
+  // (workerd disallows runtime wasm code generation).
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }],
+  // Redirect the optional onnxruntime-node probe to the package stub so
+  // the bundler never traverses native .node binaries.
+  "alias": { "onnxruntime-node": "./node_modules/@interscript/api-worker/stubs/onnxruntime-node.js" },
   // Production route. Staging deploys (CI: push to main) replace this
   // with the staging route via `--config wrangler.staging.jsonc`.
   "routes": [

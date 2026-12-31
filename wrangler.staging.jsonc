@@ -4,6 +4,12 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat"],
+  // The wasm engine's binary must reach the runtime pre-compiled
+  // (workerd disallows runtime wasm code generation).
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }],
+  // Redirect the optional onnxruntime-node probe to the package stub so
+  // the bundler never traverses native .node binaries.
+  "alias": { "onnxruntime-node": "./node_modules/@interscript/api-worker/stubs/onnxruntime-node.js" },
   // Staging never claims production routes: workers.dev preview URL only.
   "workers_dev": true,
   "assets": {
