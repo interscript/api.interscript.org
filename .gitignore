@@ -2,3 +2,5 @@ node_modules/
 .wrangler/
 maps/
 .tmp-interscript-maps-ir-*
+.tmp-interscript-maps-isc-*
+.tmp-isc-*
